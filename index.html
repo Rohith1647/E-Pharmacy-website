@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPlus - Pharmacy Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <img src="logo.jpeg" width="60" alt="MedPlus Logo">
+        <br>
+        <div class="logo">MedPlus</div><br>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cart.html">Cart<span class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <video class="hero-video" autoplay loop muted>
+                <source src="intro.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <h1>Welcome to MedPlus Pharmacy</h1>
+                <p>Your one-stop destination for all medicines and healthcare essentials.</p>
+                <a href="products.html" class="btn">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <p>At MedPlus, we provide high-quality medicines and healthcare products at affordable prices.</p>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="products">
+            <div class="container">
+                <h2>Featured Products</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="para.jpg" alt="Paracetamol">
+                        <h3>Paracetamol</h3>
+                        <p>Effective pain reliever and fever reducer.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="cough.jpg" alt="Cough Syrup">
+                        <h3>Cough Syrup</h3>
+                        <p>Relieves cough and throat irritation.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="vitamin C.jpg" alt="Vitamin C Tablets">
+                        <h3>Vitamin C Tablets</h3>
+                        <p>Boosts immunity and overall health.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="vita.png" alt="Vitamin A Tablets">
+                        <h3>Vitamin A Tablets</h3>
+                        <p>Eye Power Increses</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="loper.jpeg" alt="Lopermide">
+                        <h3>Lopermide</h3>
+                        <p>Makes use of Conclusions</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="avomine.jpeg" alt="Avomine">
+                        <h3>Avomine</h3>
+                        <p>Reduces Vomiting Sensation</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+
+
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-container">
+                <div class="testimonial">
+                    <p>"MedPlus has the best service! The products are top quality and delivery is super fast!"</p>
+                    <h4>- Prem</h4>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"I'm very happy with my purchase. The checkout process was smooth and easy!"</p>
+                    <h4>- Dinesh</h4>
+                </div>
+        
+                <div class="testimonial">
+                    <p>"Excellent customer service and great discounts on medicines. Highly recommended!"</p>
+                    <h4>- Rohith</h4>
+                </div>
+            </div>
+        </section>
+        
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 MedPlus. All Rights Reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><img src="facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="twitter.png" alt="Twitter"></a>
+                    <a href="#"><img src="instagram.jpg" alt="Instagram"></a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let cartCount = localStorage.getItem("cartCount") ? parseInt(localStorage.getItem("cartCount")) : 0;
+            const cartCountElement = document.querySelector(".cart-count");
+    
+            // Set initial cart count
+            cartCountElement.textContent = cartCount;
+    
+            // Function to get cart items from localStorage
+            function getCartItems() {
+                return JSON.parse(localStorage.getItem("cartItems")) || [];
+            }
+    
+            // Add to Cart functionality
+            document.querySelectorAll(".add-to-cart").forEach(button => {
+                button.addEventListener("click", function () {
+                    cartCount++;
+                    cartCountElement.textContent = cartCount;
+                    localStorage.setItem("cartCount", cartCount);
+    
+                    // Get product details
+                    const productCard = this.closest(".product-card");
+                    const productName = productCard.querySelector("h3").textContent;
+                    const productPrice = productCard.querySelector("p").textContent;
+                    const productImage = productCard.querySelector("img").src;
+    
+                    // Create product object
+                    let cartItems = getCartItems();
+                    cartItems.push({ name: productName, price: productPrice, image: productImage });
+    
+                    // Save to localStorage
+                    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+                });
+            });
+        });
+    </script>
+    
+    
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - MedPlus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="logo.jpeg" width="60">
+        <div class="logo">MedPlus</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cart.html">Cart <span class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <video autoplay loop muted playsinline id="bg-video">
+            <source src="checkoutvidio.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <section class="products">
+            <div class="container">
+                <h2>Our Products</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="para.jpg" alt="Paracetamol">
+                        <h3>Paracetamol</h3>
+                        <p>$5.00</p>
+                        <p>Effective pain reliever and fever reducer.</p>
+                        <button class="add-to-cart" data-name="Paracetamol" data-price="5.00" data-image="medicine1.jpg">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="cough.jpg" alt="Cough Syrup">
+                        <h3>Cough Syrup</h3>
+                        <p>$8.00</p>
+                        <p>Relieves cough and throat irritation.</p>
+                        <button class="add-to-cart" data-name="Cough Syrup" data-price="8.00" data-image="medicine2.jpg">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="vitamin C.jpg" alt="Vitamin C Tablets">
+                        <h3>Vitamin C Tablets</h3>
+                        <p>$12.00</p>
+                        <p>Boosts immunity and overall health.</p>
+                        <button class="add-to-cart" data-name="Vitamin C Tablets" data-price="12.00" data-image="medicine3.jpg">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="vita.png" alt="Vitamin A Tablets">
+                        <h3>Vitamin A Tablets</h3>
+                        <p>Eye Power Increses</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="loper.jpeg" alt="Lopermide">
+                        <h3>Lopermide</h3>
+                        <p>Makes use of Conclusions</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="avomine.jpeg" alt="Avomine">
+                        <h3>Avomine</h3>
+                        <p>Reduces Vomiting Sensation</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MedPlus. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MedPlus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="checkoutvidio.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    
+    <header>
+        <img src="logo.jpeg" width="60">
+        <div class="logo">MedPlus</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Checkout</h1>
+        <form id="checkout-form">
+            <label for="address">Shipping Address:</label>
+            <textarea id="address" required></textarea>
+            <label for="payment">Payment Method:</label>
+            <select id="payment" required>
+                <option value="credit-card">Credit Card</option>
+                <option value="paypal">PayPal</option>
+                <option value="cod">Cash on Delivery</option>
+            </select>
+            <button type="submit" class="btn">Complete Purchase</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MedPlus. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
